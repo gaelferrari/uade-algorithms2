@@ -28,6 +28,14 @@ public class Repartidor {
     public void setDisponibilidad(boolean disponibilidad) {
         this.disponibilidad = disponibilidad;
     }
-
     // public void entregarPedido(Pedido pedido) {}
+
+    @Override
+    public String toString() {
+        return "Repartidor{" +
+                "nombre='" + nombre + '\'' +
+                ", apellido='" + apellido + '\'' +
+                ", disponibilidad=" + disponibilidad +
+                '}';
+    }
 }
