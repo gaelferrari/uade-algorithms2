@@ -3,12 +3,12 @@ package tpo;
 public class Repartidor {
     private String nombre;
     private String apellido;
-    private boolean disponibilidad;
+    private boolean estaDisponible;
 
-    public Repartidor(String nombre, String apellido, boolean disponibilidad) {
+    public Repartidor(String nombre, String apellido, boolean estaDisponible) {
         this.nombre = nombre;
         this.apellido = apellido;
-        this.disponibilidad = disponibilidad;
+        this.estaDisponible = estaDisponible;
     }
     public String getNombre() {
         return nombre;
@@ -22,11 +22,11 @@ public class Repartidor {
     public void setApellido(String apellido) {
         this.apellido = apellido;
     }
-    public boolean isDisponibilidad() {
-        return disponibilidad;
+    public boolean isEstaDisponible() {
+        return estaDisponible;
     }
-    public void setDisponibilidad(boolean disponibilidad) {
-        this.disponibilidad = disponibilidad;
+    public void setDisponibilidad(boolean estaDisponible) {
+        this.estaDisponible = estaDisponible;
     }
     // public void entregarPedido(Pedido pedido) {}
 
@@ -35,7 +35,7 @@ public class Repartidor {
         return "Repartidor{" +
                 "nombre='" + nombre + '\'' +
                 ", apellido='" + apellido + '\'' +
-                ", disponibilidad=" + disponibilidad +
+                ", disponibilidad=" + estaDisponible +
                 '}';
     }
 }
