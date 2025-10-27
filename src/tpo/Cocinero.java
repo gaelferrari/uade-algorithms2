@@ -6,8 +6,8 @@ public class Cocinero {
     private String apellido;
     private boolean estaDisponible;
 
-    public Cocinero(int idCliente, String nombre, String apellido, boolean estaDisponible) {
-        this.idCocinero = idCliente;
+    public Cocinero(int idCocinero, String nombre, String apellido, boolean estaDisponible) {
+        this.idCocinero = idCocinero;
         this.nombre = nombre;
         this.apellido = apellido;
         this.estaDisponible = estaDisponible;
