@@ -1,41 +1,70 @@
 package tpo;
 
-public class Cocinero {
-    private int idCocinero;
-    private String nombre;
-    private String apellido;
-    private boolean estaDisponible;
 
-    public Cocinero(int idCliente, String nombre, String apellido, boolean estaDisponible) {
-        this.idCocinero = idCliente;
+public class Cocinero {
+
+    private final int idCocinero;
+    private final String nombre;
+    private final String apellido;
+    private boolean disponible;
+    private Pedido pedidoActual;
+    private Plato platoActual;
+
+    public Cocinero(int idCocinero, String nombre, String apellido, boolean disponible) {
+        this.idCocinero = idCocinero;
         this.nombre = nombre;
         this.apellido = apellido;
-        this.estaDisponible = estaDisponible;
+        this.disponible = disponible;
+    }
+
+    public boolean estaDisponible() {
+        return disponible;
+    }
+
+    /**
+     * Asigna un plato a un cocinero, lo marca como ocupado hasta que finalice.
+     */
+    public void asignarPlato(Pedido pedido, Plato plato) {
+        if (!disponible) {
+            throw new IllegalStateException("El cocinero ya tiene un plato asignado");
+        }
+        this.pedidoActual = pedido;
+        this.platoActual = plato;
+        this.disponible = false;
+    }
+
+    /**
+     * Libera al cocinero y devuelve el plato terminado, en caso de que exista.
+     */
+    public Plato terminarPlato() {
+        if (platoActual == null) {
+            return null;
+        }
+        Plato terminado = platoActual;
+        pedidoActual = null;
+        platoActual = null;
+        disponible = true;
+        return terminado;
     }
 
     public int getIdCocinero() {
         return idCocinero;
     }
-    public void setIdCocinero(int idCocinero) {
-        this.idCocinero = idCocinero;
-    }
+
     public String getNombre() {
         return nombre;
     }
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
+
     public String getApellido() {
         return apellido;
     }
-    public void setApellido(String apellido) {
-        this.apellido = apellido;
+
+    public Pedido getPedidoActual() {
+        return pedidoActual;
     }
-    public boolean isEstaDisponible() {
-        return estaDisponible;
-    }
-    public void setEstaDisponible(boolean estaDisponible) {
-        this.estaDisponible = estaDisponible;
+
+    public Plato getPlatoActual() {
+        return platoActual;
     }
 
     @Override
@@ -44,8 +73,7 @@ public class Cocinero {
                 "idCocinero=" + idCocinero +
                 ", nombre='" + nombre + '\'' +
                 ", apellido='" + apellido + '\'' +
-                ", estaDisponible=" + estaDisponible +
+                ", disponible=" + disponible +
                 '}';
     }
 }
-
