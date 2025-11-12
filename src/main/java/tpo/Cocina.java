@@ -1,45 +1,43 @@
 package tpo;
 
-import structure.definition.LinkedListADT;
 import structure.definition.QueueADT;
-import structure.implementation.StaticLinkedListADT;
 import structure.implementation.StaticQueueADT;
-import structure.implementation.StaticStackADT;
 
+/**
+ * Gestiona los pedidos que están en proceso y los que quedaron listos para ser retirados,
+ * y muestra los cocineros disponibles.
+ */
 public class Cocina {
-
-    private final static int MAX_PILA = 1000;
 
     private final Cocinero[] cocineros;
     private final QueueADT pedidosPendientes;
-    private final QueueADT platosPendientes;
-    private final StaticStackADT pedidosListos;
+    private final QueueADT pedidosListos;
 
-    public Cocina(Cocinero[] cocineros, QueueADT pedidosPendientes) {
-        this.cocineros = cocineros;
-        this.pedidosPendientes = pedidosPendientes;
-        this.platosPendientes = new StaticQueueADT();
-        this.pedidosListos = new StaticStackADT();
+    public Cocina(Cocinero[] cocineros) {
+        this.cocineros = cocineros != null ? cocineros : new Cocinero[0];
+        this.pedidosPendientes = new StaticQueueADT();
+        this.pedidosListos = new StaticQueueADT();
     }
 
+    /**
+     * Encola un pedido para ser procesado por los cocineros.
+     */
     public void agregarPedido(int idPedido) {
         pedidosPendientes.add(idPedido);
     }
 
-    public void cargarTrabajosPendientes() {
+    /**
+     * Simula el procesamiento de los pedidos pendientes y los mueve a la cola de listos.
+     */
+    public void procesarPedidosPendientes() {
         while (!pedidosPendientes.isEmpty()) {
             int idPedido = pedidosPendientes.getElement();
             pedidosPendientes.remove();
-
-            Pedido pedido = gestorPedidos.buscarPorId(idPedido);
-            StaticLinkedListADT platos = (StaticLinkedListADT) pedido.getPlatos();
+            pedidosListos.add(idPedido);
         }
-
     }
 
-    public void procesarPedidos() {}
-
-    public boolean hayPlatosListos() {
+    public boolean hayPedidosListos() {
         return !pedidosListos.isEmpty();
     }
 
@@ -47,24 +45,12 @@ public class Cocina {
         if (pedidosListos.isEmpty()) {
             return -1;
         }
-        return pedidosListos.remove();
+        int idPedido = pedidosListos.getElement();
+        pedidosListos.remove();
+        return idPedido;
     }
 
-    public boolean pedidoListo(int idPedido) {
-        for (int i = 0; i < cocineros.length; i++) {
-            Cocinero cocinero = cocineros[i];
-            Pedido pedidoActual = cocinero.getPedidoActual();
-            if (pedidoActual != null && pedidoActual.getIdPedido() == idPedido) {
-                return false;
-            }
-        }
-
-        StaticQueueADT copia = new StaticQueueADT();
-        boolean estaListo = true;
-
-        while (!platosPendientes.isEmpty()) {
-             prepo = () platosPendientes.getElement();
-
-        }
+    public Cocinero[] getCocineros() {
+        return cocineros;
     }
-    }
+}
