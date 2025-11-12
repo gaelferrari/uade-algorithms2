@@ -1,50 +1,55 @@
 package tpo;
 
-import java.util.List;
+import structure.definition.QueueADT;
+import structure.implementation.StaticQueueADT;
 
+/**
+ * Representa un pedido realizado por un cliente. Almacena la información clave
+ * para la gestion del flujo completo: cliente, platos solicitados, tipo de
+ * entrega, prioridad y estado actual.
+ */
 public class Pedido {
-    public int idPedido;
-    public String tipoPedido;
-    private Cliente cliente;
-    private List<Plato> platos;
+
+    private final int idPedido;
+    private final Cliente cliente;
+    private final QueueADT platos;
     private TipoPedido tipo;
     private Prioridad prioridad;
     private EstadoPedido estado;
 
-    public Pedido(int idPedido, String tipoPedido, Cliente cliente, List<Plato> platos, TipoPedido tipo, Prioridad priodidad, EstadoPedido estado) {
+    public Pedido(int idPedido,
+                  Cliente cliente,
+                  QueueADT platos,
+                  TipoPedido tipo,
+                  Prioridad prioridad,
+                  EstadoPedido estado) {
         this.idPedido = idPedido;
-        this.tipoPedido = tipoPedido;
         this.cliente = cliente;
-        this.platos = platos;
+        this.platos = platos != null ? platos : new StaticQueueADT();
         this.tipo = tipo;
-        this.prioridad = priodidad;
+        this.prioridad = prioridad;
         this.estado = estado;
     }
+
+    /**
+     * Identificador unico del pedido.
+     */
     public int getIdPedido() {
         return idPedido;
     }
-    public void setIdPedido(int idPedido) {
-        this.idPedido = idPedido;
-    }
-    public String getTipoPedido() {
-        return tipoPedido;
-    }
-    public void setTipoPedido(String tipoPedido) {
-        this.tipoPedido = tipoPedido;
-    }
+
+    /**
+     * Cliente que solicito el pedido.
+     */
     public Cliente getCliente() {
         return cliente;
     }
-    public void setCliente(Cliente cliente) {
-        this.cliente = cliente;
-    }
 
-    public List<Plato> getPlatos() {
+    /**
+     * Cola con los platos seleccionados. Se utiliza para procesar la preparacion.
+     */
+    public QueueADT getPlatos() {
         return platos;
-    }
-
-    public void setPlatos(List<Plato> platos) {
-        this.platos = platos;
     }
 
     public TipoPedido getTipo() {
@@ -54,7 +59,8 @@ public class Pedido {
     public void setTipo(TipoPedido tipo) {
         this.tipo = tipo;
     }
-    public Prioridad getPrioridad(){
+
+    public Prioridad getPrioridad() {
         return prioridad;
     }
 
@@ -65,20 +71,28 @@ public class Pedido {
     public EstadoPedido getEstado() {
         return estado;
     }
-    public void setEstado(EstadoPedido estado){
+
+    public void setEstado(EstadoPedido estado) {
         this.estado = estado;
+    }
+
+    /**
+     * Obtiene el peso numerico de la prioridad para ordenar el pedido en
+     * estructuras con prioridad.
+     */
+    public int getValorPrioridad() {
+        return prioridad != null ? prioridad.getValor() : Prioridad.ESTANDAR.getValor();
     }
 
     @Override
     public String toString() {
         return "Pedido{" +
                 "idPedido=" + idPedido +
-                ", tipoPedido=" + tipoPedido +
                 ", cliente=" + cliente +
                 ", platos=" + platos +
                 ", tipo=" + tipo +
                 ", prioridad=" + prioridad +
                 ", estado=" + estado +
-                "}";
+                '}';
     }
 }

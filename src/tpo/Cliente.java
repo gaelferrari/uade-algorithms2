@@ -7,17 +7,17 @@ public class Cliente {
     private Prioridad prioridad;
     private String email;
     private String telefono;
-    private String direccion;
+    private Barrio barrio;
 
     // Constructores, getters, setters, toString()
 
-    public Cliente(int idCliente, String nombre, String apellido, String email, String telefono, String direccion) {
+    public Cliente(int idCliente, String nombre, String apellido, String email, String telefono, Barrio barrio) {
         this.idCliente = idCliente;
         this.nombre = nombre;
         this.apellido = apellido;
         this.email = email;
         this.telefono = telefono;
-        this.direccion = direccion;
+        this.barrio = barrio;
     }
 
     public int getIdCliente() {
@@ -50,18 +50,20 @@ public class Cliente {
     public void setTelefono(String telefono) {
         this.telefono = telefono;
     }
-    public String getDireccion() {
-        return direccion;
-    }
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
-    }
 
     public Prioridad getPrioridad() {
         return prioridad;
     }
     public void setPrioridad(Prioridad prioridad) {
         this.prioridad = prioridad;
+    }
+
+    public Barrio getBarrio() {
+        return barrio;
+    }
+
+    public void setBarrio(Barrio barrio) {
+        this.barrio = barrio;
     }
 
     @Override
@@ -73,7 +75,7 @@ public class Cliente {
                 ", prioridad=" + prioridad +
                 ", email='" + email + '\'' +
                 ", telefono='" + telefono + '\'' +
-                ", direccion='" + direccion + '\'' +
+                ", barrio=" + barrio +
                 '}';
     }
 }

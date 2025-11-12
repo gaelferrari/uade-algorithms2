@@ -5,14 +5,13 @@ public class Plato {
     private String nombrePlato;
     private String descripcion;
     private double precio;
-    private int tiempoDePreparacion;
+
 
     public Plato(int idPlato, String nombrePlato, String descripcion, double precio) {
         this.idPlato = idPlato;
         this.nombrePlato = nombrePlato;
         this.descripcion = descripcion;
         this.precio = precio;
-        this.tiempoDePreparacion = 0;
     }
     public int getIdPlato() {
         return idPlato;
@@ -38,12 +37,7 @@ public class Plato {
     public void setPrecio(double precio) {
         this.precio = precio;
     }
-    public int getTiempoDePreparacion() {
-        return tiempoDePreparacion;
-    }
-    public void setTiempoDePreparacion(int tiempoDePreparacion) {
-        this.tiempoDePreparacion = tiempoDePreparacion;
-    }
+   
     @Override
     public String toString() {
         return "Plato{"  +
@@ -51,7 +45,6 @@ public class Plato {
                 ", nombrePlato=" + nombrePlato +
                 ", descripcion=" + descripcion +
                 ", precio=" + precio +
-                ", tiempoDePreparacion=" + tiempoDePreparacion +
                 "}";
     }
 }
